@@ -48,6 +48,6 @@ The formula will fail for empty clusters (`W = 0`), but that edge case is simple
 
 ## Worker Survival and Graceful Shutdown
 
-There's no way to control which instance in an ASG is chosen to be terminated. If we have 10 idle workers and a very busy one, and we ask the cluster to scale down 1 instance, there's a chance that the instance getting murdered is the one that should not. So in the end we had to be [prepared](https://github.com/villasv/aws-airflow-stack/issues/65) for tasks getting interrupted because their worker was killed unjustly.
+There's no way to control which instance in an ASG is chosen to be terminated. If we have 10 idle workers and a very busy one, and we ask the cluster to scale down 1 instance, there's a chance that the instance getting murdered is the one that should not.
 
-Later on we were able to mitigate this issue by giving workers a little bit of extra time to finish their business, [thanks to Life-Cycle Hooks](https://github.com/villasv/aws-airflow-stack/pull/84).
+To mitigate this issue, we have [life-cycle hooks](https://github.com/villasv/aws-airflow-stack/pull/84) in place that delay the termination of a worker until it has no more tasks. In addition, Airflow is configured to retry tasks that failed because the process was killed.
