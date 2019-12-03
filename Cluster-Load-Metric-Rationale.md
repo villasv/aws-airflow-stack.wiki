@@ -2,11 +2,13 @@
 
 We define the load of the Airflow workers cluster in terms of messages queued for execution, **not observing the machine resource usages inside each worker**. We say the cluster is overloaded if there are no idle workers (but there are still messages waiting for execution), or it is underloaded if there are many idle workers.
 
-## Naive Solution: Queue Length
+## Naive Approach: Queue Length
 
 Initially we used the queue length - in AWS terms, the _Approximate Number of Messages Visible_ metric, or ANOMV for short - as a proxy for cluster load. This [didn't work well](https://github.com/villasv/aws-airflow-stack/issues/36) because there was no way to tell when a task has finished execution just from that metric. When the ANOMV goes to zero, the last might still be running so if they take too long the workers are going to get killed prematurely.
 
-## Queue Length vs Successful Dequeues
+# Solution
+
+## Empty Receives vs In Service Instances
 
 An improvement came from the [observation](https://github.com/villasv/aws-airflow-stack/issues/63#issuecomment-442192324) that idle workers will poll the queue regularly trying to find a task for execution. This means that if there are many failed attempts to dequeue a message - in AWS terms, the _Number of Empty Receives_ metric, or NOER for short - we know we have many idle workers. In particular, we have to worry about the proportion of machines in the cluster - in AWS terms, the _Group In Service Instances_ metric, or GISI for short - that are constantly polling.
 
