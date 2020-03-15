@@ -8,10 +8,10 @@ Every EC2 instance has the following lifecycle:
 1. Pending
     1. Install Airflow + Celery, load secrets from SSM
     2. Depending on the instance, setup the correct service:
-        - If `turbine-scheduler`, enable `airflow-scheduler`
-        - If `turbine-webserver`, enable `airflow-webserver`
-        - If `turbine-workerset`, enable `airflow-workerset`
-    3. Enable `airflow-confwatch`, a sidecar that restarts currently running airflow services if:
+        - For scheduler instances, enable `airflow-scheduler`
+        - For webserver instances, enable `airflow-webserver`
+        - For celery worker instances, enable `airflow-workerset`
+    3. Enable `airflow-confwatch`, a sidecar that restarts airflow services
         - If shomething changes in the airflow environment variables.
 
 ### Autoscaling
