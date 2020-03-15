@@ -11,8 +11,8 @@ Every EC2 instance has the following lifecycle:
         - For scheduler instances, enable `airflow-scheduler`
         - For webserver instances, enable `airflow-webserver`
         - For celery worker instances, enable `airflow-workerset`
-    3. Enable `airflow-confwatch`, a sidecar that restarts airflow services
-        - If shomething changes in the airflow environment variables.
+    3. Enable `airflow-confwatch`, a sidecar that restarts airflow services if:
+        - Something changes in the airflow environment variables.
 
 ### Autoscaling
 
