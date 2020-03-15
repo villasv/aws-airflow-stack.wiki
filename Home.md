@@ -17,11 +17,13 @@ Every EC2 instance goes through the following stages:
 
 [lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
 
-### CloudFormation Mutability
+### CloudFormation [Integration]
 
 Some template parameters are directly related to the Airflow configuration. Stack updates that changes these parameters will cause changes to each Airflow service Auto Scaling Group metadata and newer instances will be instantiated with the updated parameters. Still, old instances must have these changes propagated internally to already running services.
 
-This is achieved leveraging the `cfn-init` suite of tools. Every instance has a `cfn-hup` service that watches for metadata changes in the CloudFormation template and takes care of restarting the complete setup process for already running EC2 instances. This will override old configurations and thanks to the `airflow-confwatch` service, restart the airflow process to pick up the new parameters.
+This is achieved leveraging the CloudFormation Helper Scripts suite. Every instance has a `cfn-hup` service that watches for metadata changes in the CloudFormation template and takes care of restarting the complete setup process for already running EC2 instances. This will override old configurations and thanks to the `airflow-confwatch` service, restart the airflow process to pick up the new parameters.
+
+[integration]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html
 
 ### Autoscaling
 
