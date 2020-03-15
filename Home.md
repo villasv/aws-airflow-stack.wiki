@@ -4,7 +4,7 @@
 
 ### Automated EC2 Lifecycle
 
-Every EC2 instance has the following lifecycle:
+Every EC2 instance has the following [lifecycle]:
 
 1. Pending
     1. Install Airflow + Celery, load secrets from SSM
@@ -14,6 +14,8 @@ Every EC2 instance has the following lifecycle:
         - For celery worker instances, enable `airflow-workerset`
     3. Enable `airflow-confwatch`, a sidecar that restarts airflow services if:
         - Something changes in the airflow environment variables.
+
+[lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
 
 ### CloudFormation Mutability
 
