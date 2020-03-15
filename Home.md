@@ -4,7 +4,7 @@
 
 ### Automated EC2 [Lifecycle]
 
-Every EC2 instance has the following stages:
+Every EC2 instance goes through the following stages:
 
 1. Pending
     1. Install Airflow + Celery, load secrets from SSM
