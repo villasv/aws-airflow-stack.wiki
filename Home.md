@@ -2,17 +2,17 @@
 
 ## Features
 
-### Automated EC2 Setup
-Every EC2 instance is going 
-1. Install Airflow + Celery
-2. Hook up systemd services
+### Automated EC2 Lifecycle
+Every EC2 instance has the following lifecycle:
 
-One among 
-- airflow-scheduler
-- airflow-webserver
-- airflow-workerset
-
-Plus a helper service `airflow-confwatch` that restarts currently running airflow services.
+1. Pending
+    1. Install Airflow + Celery, load secrets from SSM
+    2. Depending on the instance, setup the correct service:
+        - If `turbine-scheduler`, enable `airflow-scheduler`
+        - If `turbine-webserver`, enable `airflow-webserver`
+        - If `turbine-workerset`, enable `airflow-workerset`
+    3. Enable `airflow-confwatch`, a sidecar that restarts currently running airflow services if:
+        - If shomething changes in the airflow environment variables.
 
 ### Autoscaling
 
