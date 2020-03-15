@@ -6,7 +6,7 @@
 
 Every EC2 instance goes through the following stages:
 
-1. Pending
+1. Pending (`cfn-init`)
     1. Install Airflow + Celery, load secrets from SSM
     2. Depending on the instance, setup the correct service:
         - For scheduler instances, enable `airflow-scheduler`
