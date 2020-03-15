@@ -7,12 +7,13 @@
 Every EC2 instance goes through the following stages:
 
 1. Pending (`cfn-init`)
-    1. Install Airflow + Celery, load secrets from SSM
-    2. Depending on the instance, setup the correct service:
+    1. Install Airflow + Celery
+    2. Load secrets from SSM Parameter Store and inject into the environment
+    3. Depending on the instance, setup the correct service:
         - For scheduler instances, enable `airflow-scheduler`
         - For webserver instances, enable `airflow-webserver`
         - For celery worker instances, enable `airflow-workerset`
-    3. Enable `airflow-confwatch`, a sidecar that restarts airflow services if:
+    4. Enable `airflow-confwatch`, a sidecar that restarts airflow services if:
         - Something changes in the airflow environment variables.
 
 [lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
