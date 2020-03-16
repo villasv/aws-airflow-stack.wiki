@@ -28,7 +28,9 @@ This is achieved leveraging the CloudFormation Helper Scripts suite. Every insta
 
 ### Systems Manager [Integration][ssm-agent]
 
-By using the latest Amazon Linux AMI equipped with SSM Agents, you can leverage the full capabilities of AWS Systems Manager to execute remote commands or scripts against a collection of EC2 instances. You can also use the Session Manager for quick inspections and routine operation tasks that may require CLI access to individual instances, removing the necessity of opening your security groups for public SSH connections or configuring bastion hosts for private secure access. Session Manager also works on top of IAM policies and adds auditing capabilities by logging sessions.
+When operating a distributed system like Airflow, it's frequently useful to manage or inspect all or some moving parts. While running the cluster on EC2 this would usually mean setting up public SSH ports or provisioning bastion hosts for private subnets to be able to access each part securely. Even so, this method still increases the attack surface by having more shared secret keys to manage while offering very little tooling to help operators to automate maintenance tasks.
+
+This stack uses the latest Amazon Linux AMI equipped with SSM Agents so you can leverage the full capabilities of AWS Systems Manager to execute remote commands or scripts against a collection of EC2 instances at once. You can also use the Session Manager for quick inspections and routine operation tasks that may require CLI access to individual instances, working on top of existing IAM policies and is also available on the AWS Console. SSM also add auditing capabilities by logging past operations and managed sessions.
 
 [ssm-agent]: https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html#sysman-install-ssm-agent
 
