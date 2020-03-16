@@ -18,21 +18,25 @@ Every EC2 instance goes through the following stages:
 
 [lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
 
-### CloudFormation [Integration]
+### CloudFormation [Integration][cfn-helpers]
 
 Some template parameters are directly related to the Airflow configuration. Stack updates that change these parameters will trigger changes to each Airflow service Auto Scaling Group's Launch Configuration metadata and newer instances will be instantiated with the updated parameters. Still, old instances must have these changes propagated internally to already running services.
 
 This is achieved leveraging the CloudFormation Helper Scripts suite. Every instance has a `cfn-hup` service that watches for metadata changes in the CloudFormation template and takes care of triggering the setup process for already running EC2 instances. This will override old configurations and thanks to the `airflow-confapply` service, restart the airflow process to pick up the new parameters with minimal impact.
 
-[integration]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html
+[cfn-helpers]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html
+
+### Systems Manager [Integration][ssm-agent]
+
+By using the latest Amazon Linux AMI equipped with SSM Agents, you can leverage the full capabilities of AWS Systems Manager to execute remote commands or scripts against a collection of EC2 instances. You can also use the Session Manager for quick inspections and routine operation tasks that may require CLI access to individual instances, removing the necessity of opening your security groups for public SSH connections or configuring bastion hosts for private secure access. Session Manager also works on top of IAM policies and adds auditing capabilities by logging sessions.
+
+[ssm-agent]: https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html#sysman-install-ssm-agent
 
 ### Autoscaling
 
 ### Shared File System
 
 ### Integrated CodeDeploy
-
-### Integrated Systems Manager
 
 ### Security
 
