@@ -36,6 +36,8 @@ This stack uses the latest Amazon Linux AMIs equipped with SSM Agents so you can
 
 ### CodeDeploy [Integration][cd-agent]
 
+Deploying Airflow can be tricky.
+
 Airflow files can be easily distributed using AWS CodeDeploy, centralizing and automating the deployment operation. While being completely integrated and fast to adopt, CodeDeploy still provides all flexibility necessary to handle complex upgrading scenarios like requiring airflow services to restart or installing additional packages. The deployment scripts can rely on `systemd` to gracefully shutting down workers or peform other system operations. Subsequent instances that may be provisioned by auto scaling will naturally receive latest deployments as well.
 
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
