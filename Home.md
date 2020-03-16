@@ -44,12 +44,22 @@ Thanks to AWS CodeDeploy, distributing the Airflow configs and DAG files to all 
 
 ### Autoscaling
 
+_... under construction..._
+
 ### Shared File System
 
+_... under construction..._
+
 ### Security
+
+_... under construction..._
 
 ### High Availability
 > ... is a characteristic of a system, which aims to ensure an agreed level of operational performance, usually uptime, for a higher than normal period.
 
+_... under construction..._
+
 ### Fault Tolerance
 > ... the property that enables a system to continue operating properly in the event of the failure of (or one or more faults within) some of its components.
+
+_... under construction..._
