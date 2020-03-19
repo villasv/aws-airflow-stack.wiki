@@ -40,7 +40,7 @@ Deploying Airflow on distributed persistent workers can be tricky. A frequently 
 
 Thanks to AWS CodeDeploy, distributing the Airflow configs and DAG files to all individual instances is completely automated and centralized. Each instance is equipped with the `codedeploy-agent` that polls for pending deployments and takes care of the installation process. Just generate a new deployment package using the CLI or other tools like CodePipeline and CodeDeploy will take care of the rest through its agents. This process is easy to adopt, allows fast release cycles and is flexible enough to handle complex upgrading scenarios like requiring airflow services to restart or installing additional packages.
 
-Nevertheless, it's important to make sure deployments are backwards compatible in terms of message exchanging between the scheduler and the worker instances. [More information on how to safely deploy DAGs and configuration changes](https://github.com/villasv/aws-airflow-stack/wiki/Code-Deployment-Safety-Guidelines).
+Nevertheless, it's important to make sure deployments are backwards compatible in terms of message exchanging between the scheduler and the worker instances. More information on how to safely deploy DAGs and configuration changes can be found on [a specific document](https://github.com/villasv/aws-airflow-stack/wiki/Code-Deployment-Safety-Guidelines).
 
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
 
