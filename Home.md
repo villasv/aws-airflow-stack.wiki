@@ -1,4 +1,4 @@
-# [Quick Start Builder's Guide]
+# [Quick Start Builder's Guide][qsbg]
 
 [qsbg]: https://aws-quickstart.github.io/building.html
 
