@@ -45,11 +45,11 @@ Nevertheless, it's important to make sure deployments are backwards compatible i
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
 
 
-### Network File System [Integration][efs]
+### Shared EFS [Mounting][efs]
 
-_... under construction..._
 
-[efs]: 
+
+[efs]: https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html
 
 ### Autoscaling
 
