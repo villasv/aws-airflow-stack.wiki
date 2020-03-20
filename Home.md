@@ -1,6 +1,8 @@
 
 
-# Operational Excellence
+# [Operational Excellence]
+
+[operational-excellence]: https://d1.awsstatic.com/whitepapers/architecture/AWS-Operational-Excellence-Pillar.pdf
 
 ## CloudFormation [Integration][cfn-helpers]
 
