@@ -30,12 +30,23 @@ Nevertheless, it's important to make sure deployments are backwards compatible i
 
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
 
-
 # [Security]
 
 _... under construction..._
 
 [security]: https://d0.awsstatic.com/whitepapers/architecture/AWS-Security-Pillar.pdf?ref=wellarchitected-wp
+
+# Reliability
+
+_... under construction..._
+
+# Performance Efficiency
+
+_... under construction..._
+
+# Cost Optimization
+
+_... under construction..._
 
 ### Automated EC2 [Lifecycle]
 
@@ -60,20 +71,5 @@ Every EC2 instance goes through the following stages:
 
 
 ### Autoscaling
-
-_... under construction..._
-
-
-# Reliability
-
-_... under construction..._
-
-## High Availability
-> ... is a characteristic of a system, which aims to ensure an agreed level of operational performance, usually uptime, for a higher than normal period.
-
-_... under construction..._
-
-## Fault Tolerance
-> ... the property that enables a system to continue operating properly in the event of the failure of (or one or more faults within) some of its components.
 
 _... under construction..._
