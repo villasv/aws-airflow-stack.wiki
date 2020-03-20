@@ -31,10 +31,11 @@ Nevertheless, it's important to make sure deployments are backwards compatible i
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
 
 
-# Security
+# [Security]
 
 _... under construction..._
 
+[security]: https://d0.awsstatic.com/whitepapers/architecture/AWS-Security-Pillar.pdf?ref=wellarchitected-wp
 
 ### Automated EC2 [Lifecycle]
 
