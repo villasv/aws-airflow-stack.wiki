@@ -18,6 +18,16 @@ Every EC2 instance goes through the following stages:
 
 [lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
 
+
+### Shared EFS [Mounting][efs]
+
+[efs]: https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html
+
+
+### Autoscaling
+
+_... under construction..._
+
 ### CloudFormation [Integration][cfn-helpers]
 
 Some template parameters are directly related to the Airflow configuration. Stack updates that change these parameters will trigger changes to each Airflow service Auto Scaling Group's Launch Configuration metadata and newer instances will be instantiated with the updated parameters. Still, old instances must have these changes propagated internally to already running services.
@@ -43,17 +53,6 @@ Thanks to AWS CodeDeploy, distributing the Airflow configs and DAG files to all 
 Nevertheless, it's important to make sure deployments are backwards compatible in terms of message exchanging between the scheduler and the worker instances in a similar way to any asynchronous message based system. More information on how to safely deploy DAGs and configuration changes can be found on [a specific document](https://github.com/villasv/aws-airflow-stack/wiki/Code-Deployment-Safety-Guidelines).
 
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
-
-
-### Shared EFS [Mounting][efs]
-
-
-
-[efs]: https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html
-
-### Autoscaling
-
-_... under construction..._
 
 ### Security
 
