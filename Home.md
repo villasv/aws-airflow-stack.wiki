@@ -6,7 +6,7 @@
 
 ## CloudFormation [Integration][cfn-helpers]
 
-Some template parameters are directly related to the Airflow configuration. Stack updates that change these parameters will trigger changes to each Airflow service Auto Scaling Group's Launch Configuration metadata and newer instances will be instantiated with the updated parameters. Still, old instances must have these changes propagated internally to already running services.
+Some of the stack template parameters are directly related to the Airflow configuration. Stack updates that change these parameters will trigger changes to each Airflow service Auto Scaling Group's Launch Configuration metadata and newer instances will be instantiated with the updated parameters. Still, old instances must have these changes propagated internally to already running services.
 
 This is achieved leveraging the CloudFormation Helper Scripts suite, making it easier to **perform operations as code**. Every instance has a `cfn-hup` service that watches for metadata changes in the CloudFormation template and takes care of triggering the setup process for already running EC2 instances. This will override old configurations and thanks to the `airflow-confapply` service, restart the airflow process to pick up the new parameters.
 
