@@ -1,32 +1,6 @@
 
 
-## Features
-
-### Automated EC2 [Lifecycle]
-
-Every EC2 instance goes through the following stages:
-
-1. Pending (`cfn-init`)
-    1. Install Airflow + Celery
-    2. Load secrets from the AWS SSM Parameter Store
-    3. Depending on the instance, setup the appropriate service:
-        - For scheduler instances, enable `airflow-scheduler`
-        - For webserver instances, enable `airflow-webserver`
-        - For celery worker instances, enable `airflow-workerset`
-    4. Enable `airflow-confapply`, a sidecar that restarts airflow services if:
-        - Something changes in the airflow environment variables.
-
-[lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
-
-
-### Shared EFS [Mounting][efs]
-
-[efs]: https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html
-
-
-### Autoscaling
-
-_... under construction..._
+# Operational Excellence
 
 ### CloudFormation [Integration][cfn-helpers]
 
@@ -53,6 +27,32 @@ Thanks to AWS CodeDeploy, distributing the Airflow configs and DAG files to all 
 Nevertheless, it's important to make sure deployments are backwards compatible in terms of message exchanging between the scheduler and the worker instances in a similar way to any asynchronous message based system. More information on how to safely deploy DAGs and configuration changes can be found on [a specific document](https://github.com/villasv/aws-airflow-stack/wiki/Code-Deployment-Safety-Guidelines).
 
 [cd-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html
+
+### Automated EC2 [Lifecycle]
+
+Every EC2 instance goes through the following stages:
+
+1. Pending (`cfn-init`)
+    1. Install Airflow + Celery
+    2. Load secrets from the AWS SSM Parameter Store
+    3. Depending on the instance, setup the appropriate service:
+        - For scheduler instances, enable `airflow-scheduler`
+        - For webserver instances, enable `airflow-webserver`
+        - For celery worker instances, enable `airflow-workerset`
+    4. Enable `airflow-confapply`, a sidecar that restarts airflow services if:
+        - Something changes in the airflow environment variables.
+
+[lifecycle]: https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroupLifecycle.html
+
+
+### Shared EFS [Mounting][efs]
+
+[efs]: https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html
+
+
+### Autoscaling
+
+_... under construction..._
 
 ### Security
 
