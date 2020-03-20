@@ -1,6 +1,6 @@
 
 
-# [Operational Excellence]
+# [Operational Excellence][operational-excellence]
 
 [operational-excellence]: https://d1.awsstatic.com/whitepapers/architecture/AWS-Operational-Excellence-Pillar.pdf
 
