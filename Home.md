@@ -1,3 +1,6 @@
+# [Quick Start Builder's Guide]
+
+[qsbg]: https://aws-quickstart.github.io/building.html
 
 # [Well-Architected Framework][waf]
 
