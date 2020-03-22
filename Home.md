@@ -40,6 +40,20 @@ Nevertheless, it's important to make sure deployments are backwards compatible i
 
 _... under construction..._
 
+### IAM Policies
+
+**Implement a strong identity foundation**
+
+### S3
+
+**Enable traceability**
+
+## RDS
+
+**Protect data in transit and at rest**
+
+**Protect data in transit and at rest**
+
 [security]: https://d0.awsstatic.com/whitepapers/architecture/AWS-Security-Pillar.pdf
 
 ## Reliability
