@@ -48,9 +48,11 @@ _... under construction..._
 
 **Enable traceability**
 
-## RDS
+### Secrets Manager
 
-**Protect data in transit and at rest**
+**Apply security at all layers**
+
+## RDS
 
 **Protect data in transit and at rest**
 
