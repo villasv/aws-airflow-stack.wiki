@@ -40,9 +40,11 @@ Nevertheless, it's important to make sure deployments are backwards compatible i
 
 _... under construction..._
 
-### IAM Policies
+### IAM Policy [Selectivity][least-privilege]
 
 **Implement a strong identity foundation**
+
+[least-privilege]: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege
 
 ### S3
 
