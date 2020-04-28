@@ -1,6 +1,6 @@
 The stack is thoroughly and continuously tested on `sa-south-1`, `us-east-1` and `us-west-1` to ensure that all features work as intended.
 
-The stack is also occasionally tested to be successfully deployed into all the regions below. Though not carefully inspected, they should also as intended.
+The stack is also occasionally tested to be successfully deployed into all the regions below. Though not carefully inspected, they should also work as intended.
 
 ```
   - ap-northeast-1
